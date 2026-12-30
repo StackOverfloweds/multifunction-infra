@@ -13,8 +13,9 @@ TOKEN=$(ambil TELEGRAM_BOT_TOKEN || true) CHAT=$(ambil TELEGRAM_CHAT_ID || true)
 [[ $TOKEN =~ ^[0-9]+:[A-Za-z0-9_-]+$ && $CHAT =~ ^-?[0-9]+$ ]] || { echo "TELEGRAM_BOT_TOKEN atau TELEGRAM_CHAT_ID di $ENV kosong atau salah."; exit 1; }
 
 if ! "${WRANGLER[@]}" whoami 2>/dev/null | grep -qi "account id"; then
-    echo "Browser akan terbuka. Masuk ke akun Cloudflare yang memegang domain Anda, lalu tekan Allow."
-    "${WRANGLER[@]}" login
+    echo "Buka alamat di bawah, masuk ke akun Cloudflare yang memegang domain Anda, lalu ketik kodenya. Waktunya 5 menit."
+    "${WRANGLER[@]}" login --device --scopes account:read user:read workers_scripts:write ||
+        { echo "Login belum selesai, belum ada yang dipasang. Jalankan lagi perintah yang sama."; exit 1; }
 fi
 umask 077
 RAHASIA=$(mktemp)
