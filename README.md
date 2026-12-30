@@ -43,6 +43,7 @@ flowchart TD
 |---|---|
 | [nginx](nginx) | Pengaturan nginx, pemasangnya, dan ujinya (`bash nginx/uji.sh`, butuh Docker) |
 | [akses](docs/akses.md) | Skrip yang menutup akses server yang tidak perlu |
+| [penjaga](docs/penjaga.md) | Pemantau di Cloudflare yang mengabari Telegram bila server mati mendadak |
 | [kontrak](docs/kontrak.md) | Pemeriksa kecocokan antar repo |
 | [docs/pengaturan.md](docs/pengaturan.md) | Nilai `.env` yang harus sama di beberapa layanan |
 | [docs/pasang-ulang.md](docs/pasang-ulang.md) | Memasang semuanya di server baru |
