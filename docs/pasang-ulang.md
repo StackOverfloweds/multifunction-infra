@@ -66,5 +66,7 @@ Isi secrets lalu jalankan workflow Deploy di repo bot. Pemasangnya ikut mendafta
 
 ## 6. Sisanya
 
+Tutup akses yang tidak perlu dengan [tutup-akses.sh](akses.md).
+
 Isi secrets GitHub (lihat [pengaturan](pengaturan.md)), jalankan workflow Deploy di setiap repo, lalu buka menu
 **Server**. Semua layanan harus tertulis berjalan.

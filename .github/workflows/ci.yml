@@ -18,3 +18,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: bash -n nginx/pasang.sh && bash nginx/uji.sh
+  akses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n akses/tutup-akses.sh && bash akses/uji.sh
