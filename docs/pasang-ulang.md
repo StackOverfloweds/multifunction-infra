@@ -66,5 +66,14 @@ Isi secrets lalu jalankan workflow Deploy di repo bot. Pemasangnya ikut mendafta
 
 ## 6. Sisanya
 
+Bila server memakai Wi-Fi tanpa kabel LAN, matikan penunggu jaringan kabel. Tanpa ini setiap kali menyala bot
+terlambat dua menit, dan stop loss tidak dijaga selama itu. Jaringan Wi-Fi tetap ditunggu oleh NetworkManager.
+
+```bash
+sudo systemctl mask systemd-networkd-wait-online.service    # batalkan dengan unmask
+```
+
+Tutup akses yang tidak perlu dengan [tutup-akses.sh](akses.md).
+
 Isi secrets GitHub (lihat [pengaturan](pengaturan.md)), jalankan workflow Deploy di setiap repo, lalu buka menu
 **Server**. Semua layanan harus tertulis berjalan.
