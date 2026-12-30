@@ -11,7 +11,7 @@ Pasang sekali dari komputer Anda, bukan dari server:
 bash penjaga/pasang.sh /lokasi/bot/.env https://alamat-situs
 ```
 
-Browser terbuka untuk masuk ke Cloudflare. Skrip lalu menyimpan token Telegram, chat ID, dan alamat situs sebagai rahasia
+Skrip menampilkan alamat dan kode untuk masuk ke Cloudflare, lalu menyimpan token Telegram, chat ID, dan alamat situs sebagai rahasia
 di akun itu. Jalankan ulang bila salah satunya berganti.
 
 - Penjaga tidak bisa membedakan listrik putus, internet putus, dan tunnel Cloudflare yang mati.
