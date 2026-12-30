@@ -2,7 +2,7 @@
 
 | Bagian | Sebelum | Sesudah |
 |---|---|---|
-| `berkas` | `.env` backend terbaca semua pengguna server | hanya pemiliknya dan PHP |
+| `berkas` | `.env` backend dan salinannya di `bootstrap/cache` terbaca semua pengguna server | hanya pemiliknya dan PHP |
 | `database` | PostgreSQL dan Redis mendengarkan di semua jaringan | hanya server ini dan Tailscale |
 | `tunnel` | tunnel `trycloudflare.com` sementara ikut membuka situs | hanya tunnel utama |
 | `bot` | API bot terjangkau dari Tailscale | hanya backend di server ini |
