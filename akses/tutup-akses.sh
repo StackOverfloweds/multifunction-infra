@@ -5,7 +5,7 @@
 #   sudo bash tutup-akses.sh kembali [bagian...] mengembalikan
 #
 # Bagian:
-#   berkas    .env backend hanya bisa dibaca pemiliknya dan PHP
+#   berkas    .env backend dan salinannya hanya bisa dibaca pemiliknya dan PHP
 #   database  PostgreSQL dan Redis hanya bisa dihubungi dari server ini dan Tailscale
 #   tunnel    tunnel Cloudflare sementara dimatikan; tunnel utama tidak disentuh
 #   bot       API bot hanya bisa dihubungi dari server ini; bot dimulai ulang beberapa detik
@@ -30,14 +30,22 @@ keep() { [ -f "$SAVE/$1" ] || printf '%s\n' "$2" >"$SAVE/$1"; }
 old() { cat "$SAVE/$1" 2>/dev/null; }
 
 # ---- berkas
-berkas_periksa() { echo "  izin $WEB/.env: $(stat -c '%a %U:%G' "$WEB/.env") (seharusnya 640)"; }
+# Laravel menyalin isi .env ke bootstrap/cache/config.php setiap deploy, jadi yang ditutup foldernya.
+CACHE=$WEB/bootstrap/cache
+berkas_periksa() {
+    echo "  izin $WEB/.env: $(stat -c '%a %U:%G' "$WEB/.env") (seharusnya 640)"
+    echo "  izin $CACHE: $(stat -c '%a %U:%G' "$CACHE") (seharusnya berakhir 0)"
+}
 berkas_pasang() {
     keep berkas "$(stat -c '%a %U:%G' "$WEB/.env")"
-    chgrp www-data "$WEB/.env" && chmod 640 "$WEB/.env"
+    keep cache "$(stat -c '%a' "$CACHE")"
+    chgrp www-data "$WEB/.env" && chmod 640 "$WEB/.env" && chmod o= "$CACHE"
 }
 berkas_kembali() {
-    local m; m=$(old berkas) && [ -n "$m" ] || { echo "  tidak ada yang perlu dikembalikan"; return 0; }
-    chown "${m#* }" "$WEB/.env" && chmod "${m%% *}" "$WEB/.env" && rm "$SAVE/berkas"
+    local m
+    [ -f "$SAVE/berkas" ] || [ -f "$SAVE/cache" ] || { echo "  tidak ada yang perlu dikembalikan"; return 0; }
+    if m=$(old berkas); then chown "${m#* }" "$WEB/.env" && chmod "${m%% *}" "$WEB/.env" && rm "$SAVE/berkas" || return 1; fi
+    if m=$(old cache); then chmod "$m" "$CACHE" && rm "$SAVE/cache"; fi
 }
 
 # ---- database

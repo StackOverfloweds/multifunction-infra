@@ -21,7 +21,8 @@ echo "API_TOKEN=rahasia
 API_ADDR=10.2.0.1:8080" >$H/.env
 echo "TRADING_BOT_URL=http://10.2.0.1:8080
 APP_KEY=rahasia" >$W/.env
-chown -R home $H $W; chmod 775 $W/.env
+mkdir -p $W/bootstrap/cache; echo rahasia >$W/bootstrap/cache/config.php
+chown -R home $H $W; chown -R www-data:www-data $W/bootstrap/cache; chmod 775 $W/.env; chmod 2775 $W/bootstrap/cache
 printf 'ingress:\n  - hostname: situs.test\n    service: http://localhost:80\n' >/etc/cloudflared/config.yml
 touch $F/on-cloudflared $F/on-cloudflared-quick $F/on-quick-tunnel
 echo '"pairs":[],"idr_held":0' >$F/status
@@ -94,9 +95,10 @@ ok "web tetap terbuka dari wifi" 'from wifi 10.1.0.1:80'
 ok "API bot hanya dari server" '! from ts 10.2.0.1:8080 && [ $(addr) = 127.0.0.1:8080 ] && grep -q "=http://127.0.0.1:8080" $W/.env && /usr/bin/curl -s -o /dev/null 127.0.0.1:8080'
 ok "tunnel sementara mati, yang utama hidup" '[ ! -f $F/on-quick-tunnel ] && [ ! -f $F/on-cloudflared-quick ] && [ -f $F/on-cloudflared ]'
 ok "izin .env" '[ "$(stat -c "%a %U:%G" $W/.env)" = "640 home:www-data" ] && [ "$(stat -c %U $H/.env)" = home ]'
+ok "salinan .env hanya untuk PHP dan pemiliknya" '! setpriv --reuid=nobody --regid=nogroup --clear-groups cat $W/bootstrap/cache/config.php 2>/dev/null && setpriv --reuid=www-data --regid=www-data --clear-groups cat $W/bootstrap/cache/config.php >/dev/null && setpriv --reuid=www-data --regid=www-data --clear-groups touch $W/bootstrap/cache/baru'
 ok "konfigurasi backend dimuat ulang" 'grep -q "php artisan config:cache /var/www/my-app" $F/log'
 
-run kembali; ok "kembali" '[ $? = 0 ] && [ $(addr) = 10.2.0.1:8080 ] && [ -f $F/on-quick-tunnel ] && from wifi 10.1.0.1:5432 && from ts 10.2.0.1:8080 && [ $(stat -c %a $W/.env) = 775 ]'
+run kembali; ok "kembali" '[ $? = 0 ] && [ $(addr) = 10.2.0.1:8080 ] && [ -f $F/on-quick-tunnel ] && from wifi 10.1.0.1:5432 && from ts 10.2.0.1:8080 && [ $(stat -c %a $W/.env) = 775 ] && [ $(stat -c %a $W/bootstrap/cache) = 2775 ]'
 [ $bad = 0 ] || cat $F/out
 exit $bad
 D
