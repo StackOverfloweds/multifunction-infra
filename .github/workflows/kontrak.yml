@@ -1,0 +1,61 @@
+name: Kontrak
+
+# Memastikan layanan yang saling memanggil masih cocok. Dipanggil oleh CI setiap repo:
+#   uses: StackOverfloweds/multifunction-infra/.github/workflows/kontrak.yml@staging
+# Repo pemanggil diperiksa pada perubahannya sendiri. Repo lain memakai staging, atau main bila tujuannya main,
+# sehingga frontend yang butuh backend baru tidak bisa dirilis lebih dulu.
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main, staging]
+
+permissions:
+  contents: read
+
+env:
+  PROD: ${{ (github.base_ref || github.ref_name) == 'main' }}
+
+jobs:
+  cocok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: StackOverfloweds/multifunction-infra
+          ref: ${{ github.repository == 'StackOverfloweds/multifunction-infra' && github.ref || 'staging' }}
+          path: infra
+      - uses: actions/checkout@v4
+        with:
+          repository: StackOverfloweds/indodax-safe-mode-bot
+          ref: ${{ github.repository == 'StackOverfloweds/indodax-safe-mode-bot' && github.ref || (env.PROD == 'true' && 'main' || '1-staging-go') }}
+          path: bot
+      - uses: actions/checkout@v4
+        with:
+          repository: StackOverfloweds/Multifunction-APP
+          ref: ${{ github.repository == 'StackOverfloweds/Multifunction-APP' && github.ref || (env.PROD == 'true' && 'main' || 'staging') }}
+          path: backend
+      - uses: actions/checkout@v4
+        with:
+          repository: StackOverfloweds/Multifunction-APP-FR
+          ref: ${{ github.repository == 'StackOverfloweds/Multifunction-APP-FR' && github.ref || (env.PROD == 'true' && 'main' || 'staging') }}
+          path: frontend
+      - uses: actions/checkout@v4
+        with:
+          repository: StackOverfloweds/indodax-safe-mode-dashboard
+          ref: ${{ github.repository == 'StackOverfloweds/indodax-safe-mode-dashboard' && github.ref || (env.PROD == 'true' && 'main' || '1-staging-web') }}
+          path: dashboard
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix infra
+      - name: Cocokkan jalur, field, dan operasi GraphQL
+        run: node infra/kontrak/cek.mjs bot backend frontend dashboard
+      - name: Dashboard masih bisa dibangun dengan kontrak bot terbaru
+        working-directory: dashboard
+        run: |
+          npm ci
+          npm run sync-api -- ../bot/docs/openapi.yaml
+          npm run typecheck

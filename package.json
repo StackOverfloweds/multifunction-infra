@@ -1,0 +1,13 @@
+{
+  "name": "multifunction-infra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "kontrak": "node kontrak/cek.mjs"
+  },
+  "dependencies": {
+    "graphql": "^16.14.2",
+    "yaml": "^2.8.1"
+  }
+}
