@@ -5,7 +5,7 @@ Setiap repo punya `.env.example` lengkap. Tabel ini hanya memuat nilai yang haru
 | Backend (`.env`) | Bot (`.env`) | Keterangan |
 |---|---|---|
 | `TRADING_BOT_TOKEN` | `API_TOKEN` | Harus sama persis. Buat dengan `openssl rand -hex 32` |
-| `TRADING_BOT_URL` | `API_ADDR` | Alamat API bot, dilihat dari backend |
+| `TRADING_BOT_URL` | `API_ADDR` | `http://127.0.0.1:8080` dan `127.0.0.1:8080`. Diatur bersama oleh [tutup-akses.sh](akses.md) |
 | `TRADING_BOT_CONTROL` | - | `true` mengaktifkan tombol jeda dan ganti mode, termasuk uang sungguhan |
 | `TRADING_USERNAME` | - | Satu-satunya super admin yang boleh membuka bot |
 | - | `DL_URL` | Alamat agen AI, `http://127.0.0.1:8000` |

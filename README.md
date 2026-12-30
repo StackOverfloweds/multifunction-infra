@@ -42,6 +42,7 @@ flowchart TD
 | Folder | Isi |
 |---|---|
 | [nginx](nginx) | Pengaturan nginx, pemasangnya, dan ujinya (`bash nginx/uji.sh`, butuh Docker) |
+| [akses](docs/akses.md) | Skrip yang menutup akses server yang tidak perlu |
 | [kontrak](docs/kontrak.md) | Pemeriksa kecocokan antar repo |
 | [docs/pengaturan.md](docs/pengaturan.md) | Nilai `.env` yang harus sama di beberapa layanan |
 | [docs/pasang-ulang.md](docs/pasang-ulang.md) | Memasang semuanya di server baru |
