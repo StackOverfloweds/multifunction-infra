@@ -17,6 +17,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: bash -n penjaga/pasang.sh && bash penjaga/uji.sh
       - run: bash -n nginx/pasang.sh && bash nginx/uji.sh
   akses:
     runs-on: ubuntu-latest
@@ -24,3 +25,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash -n akses/tutup-akses.sh && bash akses/uji.sh
+  perisai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 perisai/jaga_test.py
+      - run: bash -n perisai/pasang.sh && bash perisai/uji.sh

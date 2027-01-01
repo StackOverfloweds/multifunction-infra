@@ -73,7 +73,7 @@ terlambat dua menit, dan stop loss tidak dijaga selama itu. Jaringan Wi-Fi tetap
 sudo systemctl mask systemd-networkd-wait-online.service    # batalkan dengan unmask
 ```
 
-Tutup akses yang tidak perlu dengan [tutup-akses.sh](akses.md).
+Tutup akses yang tidak perlu dengan [tutup-akses.sh](akses.md), lalu pasang [perisai](perisai.md).
 
 Isi secrets GitHub (lihat [pengaturan](pengaturan.md)), jalankan workflow Deploy di setiap repo, lalu buka menu
 **Server**. Semua layanan harus tertulis berjalan.

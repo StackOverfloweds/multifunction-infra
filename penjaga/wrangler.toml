@@ -1,0 +1,23 @@
+name = "penjaga-server"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+send_metrics = false
+
+[vars]
+ZONA = "Asia/Makassar"
+
+[triggers]
+crons = ["* * * * *"]
+
+[[durable_objects.bindings]]
+name = "PENJAGA"
+class_name = "Penjaga"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Penjaga"]
+
+[observability]
+enabled = true
