@@ -24,7 +24,11 @@ cek /assets/lama.js 404
 cek /trading-app/ 200 trading
 cek /graphql 502
 cek /api/server-metrics 502
-cek /index.php 200 vue
+cek /index.php 403
+cek /wp-admin/ 403
+cek '/?id=1%20UNION%20SELECT%201' 403
+cek '/?q=select%20warna%20union' 200 vue
+cek /.well-known/security.txt 200 vue
 cek /.env 403
 cek /trading-app../my-app/.env 403
 curl -sI "$U/" | grep -qi '^x-frame-options: SAMEORIGIN' || { echo "GAGAL header keamanan"; gagal=1; }
